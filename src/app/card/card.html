@@ -1,0 +1,29 @@
+<article
+  class="bg-white dark:bg-slate-800 shadow-md rounded-lg p-6 hover:shadow-xl transition max-w-sm mx-auto"
+>
+  <header class="mb-3">
+    <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ title }}</h3>
+  </header>
+
+  <p class="text-slate-600 dark:text-slate-300 mb-5">{{ description }}</p>
+
+  <div class="flex items-center justify-between">
+    <div class="text-sm text-slate-500 dark:text-slate-400">Learn more</div>
+
+    <a
+      *ngIf="link; else noLink"
+      [href]="link"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-white py-2 px-4 rounded shadow-sm text-sm {{ accentClass }} transition"
+    >
+      {{ cta }}
+    </a>
+
+    <ng-template #noLink>
+      <button class="text-white py-2 px-4 rounded shadow-sm text-sm {{ accentClass }} transition">
+        {{ cta }}
+      </button>
+    </ng-template>
+  </div>
+</article>
